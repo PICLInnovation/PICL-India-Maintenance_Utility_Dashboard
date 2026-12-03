@@ -275,7 +275,7 @@ const monthDays=mo=>D.dates.map((d,i)=>i).filter(i=>D.dates[i].slice(0,7)===mo),
  setView=v=>{S.view=v;if(v==='review'&&S.lo!==S.hi){S.lo=S.hi=N-1}if(v==='lead'&&S.lo===S.hi){S.lo=0;S.hi=N-1}resetInactive();draw()},
  setGran=g=>{S.gran=g;resetInactive();draw()};
 function mkRange(p,opts,lab,all,onCh){const dr=$(p+'Drop'),mn=$(p+'Min'),mx=$(p+'Max');
- dr.innerHTML=`<option value="ALL">${all}</option>`+opts.map((o,k)=>`<option value="${k}">${lab(o,k)}</option>`).join('');mn.max=mx.max=opts.length-1;
+ dr.innerHTML=`<option value="ALL">${all}</option>`+opts.map((o,k)=>[o,k]).sort((a,b)=>p==='d'?b[1]-a[1]:a[1]-b[1]).map(([o,k])=>`<option value="${k}">${lab(o,k)}</option>`).join('');mn.max=mx.max=opts.length-1;
  dr.addEventListener('change',()=>{if(dr.value==='ALL'){mn.value=0;mx.value=opts.length-1}else mn.value=mx.value=+dr.value;onCh(+mn.value,+mx.value)});
  [mn,mx].forEach(sl=>sl.addEventListener('input',()=>{const a=+mn.value,b=+mx.value;if(a>b){if(sl===mn)mx.value=a;else mn.value=b}onCh(+mn.value,+mx.value)}))}
 const setSl=(p,a,b,len)=>{$(p+'Min').value=a;$(p+'Max').value=b;const den=Math.max(len-1,1);$(p+'Fill').style.left=a/den*100+'%';$(p+'Fill').style.width=Math.max((b-a)/den*100,0)+'%';$(p+'Drop').value=a===b?String(a):'ALL'};
